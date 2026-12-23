@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172d49">
+  <meta name="description" content="Ứng dụng luyện nghe, nói, đọc, viết tiếng Anh Mỹ cho người mới bắt đầu.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="English Up">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <title>English Up — Học tiếng Anh mỗi ngày</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" data-nav="home" aria-label="English Up trang chủ">
+        <span class="brand-mark">E</span>
+        <span><b>English Up</b><small>AMERICAN ENGLISH</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="level-pill">Cơ bản · A1–A2</span>
+        <button class="icon-btn" id="installBtn" hidden title="Cài ứng dụng">＋</button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">YOUR DAILY ENGLISH</p>
+            <h1>Xin chào!<br><span>Hôm nay mình học gì?</span></h1>
+            <p class="hero-copy">Mỗi ngày một chút — tự tin nghe, nói, đọc và viết tiếng Anh.</p>
+            <button class="primary-btn" data-nav="lesson">Bắt đầu bài học <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true"><span class="bubble bubble-one">Hello!</span><span class="bubble bubble-two">你好</span><div class="book-emoji">📘</div><div class="spark">✦</div></div>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">YOUR OVERVIEW</p><h2>Tiến độ học tập</h2></div><span class="streak">🔥 <b id="streakCount">0</b> ngày</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">📚</span><strong id="wordsCount">0</strong><small>Từ đã lưu</small></article>
+          <article class="stat-card"><span class="stat-icon green">🎯</span><strong id="sessionsCount">0</strong><small>Lượt luyện tập</small></article>
+          <article class="stat-card"><span class="stat-icon orange">⭐</span><strong id="pointsCount">0</strong><small>Điểm tích lũy</small></article>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">FOUR SKILLS</p><h2>Luyện 4 kỹ năng</h2></div></div>
+        <div class="skill-grid">
+          <button class="skill-card" data-nav="listen"><span class="skill-icon listen">🎧</span><b>Listening</b><small>Luyện nghe</small><span class="card-arrow">↗</span></button>
+          <button class="skill-card" data-nav="speak"><span class="skill-icon speak">🎙️</span><b>Speaking</b><small>Luyện nói</small><span class="card-arrow">↗</span></button>
+          <button class="skill-card" data-nav="read"><span class="skill-icon read">📖</span><b>Reading</b><small>Luyện đọc</small><span class="card-arrow">↗</span></button>
+          <button class="skill-card" data-nav="write"><span class="skill-icon write">✍️</span><b>Writing</b><small>Luyện viết</small><span class="card-arrow">↗</span></button>
+        </div>
+
+        <div class="daily-card">
+          <div><p class="eyebrow">WORD OF THE DAY</p><h3 id="dailyWord">Everyday</h3><p id="dailyMeaning">Hằng ngày · /ˈev.ri.deɪ/</p><button class="text-btn" id="saveDailyWord">＋ Lưu từ này</button></div>
+          <div class="daily-illustration">🌱</div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">QUICK ACCESS</p><h2>Công cụ học tập</h2></div></div>
+        <div class="quick-links">
+          <button data-nav="dictionary">📕 <span><b>Từ điển AI</b><small>Tra nghĩa và ví dụ</small></span><i>→</i></button>
+          <button data-nav="vocabulary">🗂️ <span><b>Sổ từ vựng</b><small>Ôn lại từ đã lưu</small></span><i>→</i></button>
+          <button data-nav="chat">💬 <span><b>Trò chuyện với AI</b><small>Thực hành hội thoại</small></span><i>→</i></button>
+        </div>
+      </section>
+
+      <section class="view" id="view-lesson">
+        <div class="page-heading"><p class="eyebrow">DAILY LESSON</p><h1>Bài học hôm nay</h1><p>Chủ đề gần gũi, dành cho trình độ cơ bản.</p></div>
+        <div class="lesson-banner"><span>☕</span><div><small>LESSON 01 · BEGINNER</small><h2>At the coffee shop</h2><p>Gọi đồ uống tại quán cà phê</p></div></div>
+        <div class="lesson-steps">
+          <button data-nav="listen"><span class="step-number">01</span><span><b>Nghe mẫu hội thoại</b><small>Nghe cách gọi món tự nhiên</small></span><i>→</i></button>
+          <button data-nav="speak"><span class="step-number">02</span><span><b>Luyện nói theo mẫu</b><small>Thực hành phát âm tiếng Mỹ</small></span><i>→</i></button>
+          <button data-nav="read"><span class="step-number">03</span><span><b>Đọc hiểu</b><small>Đọc đoạn hội thoại ngắn</small></span><i>→</i></button>
+          <button data-nav="write"><span class="step-number">04</span><span><b>Viết câu của bạn</b><small>AI góp ý và sửa lỗi</small></span><i>→</i></button>
+        </div>
+        <button class="primary-btn full" id="generateLesson">✨ Tạo bài học mới bằng AI</button>
+      </section>
+
+      <section class="view" id="view-listen">
+        <div class="page-heading"><p class="eyebrow">SKILL 01</p><h1>🎧 Listening</h1><p>Nghe tiếng Anh Mỹ và kiểm tra mức độ hiểu.</p></div>
+        <div class="panel">
+          <span class="tag">BEGINNER · DAILY LIFE</span><h2>At the coffee shop</h2>
+          <p class="muted">Nghe đoạn hội thoại mẫu. Bạn có thể nghe chậm để nhận ra từng từ.</p>
+          <div class="transcript" id="listenText"><p><b>Barista:</b> Hi! What can I get for you?</p><p><b>Customer:</b> I'd like a small coffee, please.</p><p><b>Barista:</b> Would you like milk or sugar?</p><p><b>Customer:</b> Just a little milk, please.</p><p><b>Barista:</b> Sure. That'll be three dollars.</p></div>
+          <div class="audio-controls"><button class="primary-btn" id="playListen">▶ Nghe đoạn hội thoại</button><button class="secondary-btn" id="slowListen">0.8× Chậm</button><button class="secondary-btn" id="stopListen">■</button></div>
+          <label class="check-label"><input type="checkbox" id="showTranscript" checked> Hiện nội dung hội thoại</label>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><h3>Kiểm tra nghe hiểu</h3><span class="tag">3 QUESTIONS</span></div>
+          <div id="listeningQuiz">
+            <fieldset><legend>1. What does the customer order?</legend><label><input type="radio" name="q1" value="a"> Tea</label><label><input type="radio" name="q1" value="b"> A small coffee</label><label><input type="radio" name="q1" value="c"> Orange juice</label></fieldset>
+            <fieldset><legend>2. What does the customer want in the coffee?</legend><label><input type="radio" name="q2" value="a"> Sugar only</label><label><input type="radio" name="q2" value="b"> No milk</label><label><input type="radio" name="q2" value="c"> A little milk</label></fieldset>
+            <fieldset><legend>3. How much is the coffee?</legend><label><input type="radio" name="q3" value="a"> Three dollars</label><label><input type="radio" name="q3" value="b"> Four dollars</label><label><input type="radio" name="q3" value="c"> Two dollars</label></fieldset>
+          </div>
+          <button class="primary-btn full" id="checkListening">Kiểm tra đáp án</button><div class="feedback" id="listeningFeedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-speak">
+        <div class="page-heading"><p class="eyebrow">SKILL 02</p><h1>🎙️ Speaking</h1><p>Nghe mẫu, nói lại và nhận góp ý.</p></div>
+        <div class="panel">
+          <span class="tag">SAY IT OUT LOUD</span><h2 id="speakPrompt">I'd like a small coffee, please.</h2>
+          <p class="muted">Nghĩa: Tôi muốn một ly cà phê nhỏ.</p>
+          <button class="secondary-btn" id="speakExample">🔊 Nghe giọng Mỹ</button>
+          <div class="mic-area"><button class="mic-button" id="recordBtn"><span>🎙️</span><small>Nhấn để nói</small></button><p id="micStatus" class="muted">Cho phép trình duyệt truy cập micro nếu được hỏi.</p></div>
+          <div class="recognized-box"><small>BẠN ĐÃ NÓI</small><p id="recognizedText">Bản nhận diện giọng nói sẽ xuất hiện ở đây.</p></div>
+          <button class="primary-btn full" id="evaluateSpeech">✨ Nhờ AI nhận xét</button><div class="feedback" id="speechFeedback" aria-live="polite"></div>
+          <p class="tiny-note">Lưu ý: nhận diện giọng nói phụ thuộc trình duyệt và thiết bị. Nếu micro không được hỗ trợ, bạn có thể nhập câu nói vào ô bên dưới.</p>
+          <textarea id="speechFallback" rows="2" placeholder="Hoặc nhập câu bạn vừa nói..."></textarea>
+        </div>
+      </section>
+
+      <section class="view" id="view-read">
+        <div class="page-heading"><p class="eyebrow">SKILL 03</p><h1>📖 Reading</h1><p>Đọc đoạn văn ngắn và trả lời câu hỏi.</p></div>
+        <div class="panel">
+          <span class="tag">A DAY IN MY LIFE · A1</span><h2>My Morning</h2>
+          <div class="reading-text"><p>My name is Alex. I wake up at seven o'clock every morning. First, I brush my teeth and take a shower. Then, I have breakfast with my family. I usually eat eggs and toast. I go to work at eight thirty. I like my morning routine because it helps me feel ready for the day.</p></div>
+          <button class="secondary-btn" id="readAloud">🔊 Nghe đọc mẫu</button>
+          <div class="vocab-inline"><b>Vocabulary</b><span>wake up <i>thức dậy</i></span><span>take a shower <i>tắm</i></span><span>routine <i>thói quen</i></span></div>
+        </div>
+        <div class="panel">
+          <h3>Reading comprehension</h3>
+          <fieldset><legend>1. What time does Alex wake up?</legend><label><input type="radio" name="r1" value="a"> At six</label><label><input type="radio" name="r1" value="b"> At seven</label><label><input type="radio" name="r1" value="c"> At eight</label></fieldset>
+          <fieldset><legend>2. What does Alex usually eat for breakfast?</legend><label><input type="radio" name="r2" value="a"> Eggs and toast</label><label><input type="radio" name="r2" value="b"> Rice and fish</label><label><input type="radio" name="r2" value="c"> Fruit</label></fieldset>
+          <fieldset><legend>3. Why does Alex like his morning routine?</legend><label><input type="radio" name="r3" value="a"> It is very short</label><label><input type="radio" name="r3" value="b"> He likes breakfast</label><label><input type="radio" name="r3" value="c"> It helps him feel ready</label></fieldset>
+          <button class="primary-btn full" id="checkReading">Kiểm tra đáp án</button><div class="feedback" id="readingFeedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-write">
+        <div class="page-heading"><p class="eyebrow">SKILL 04</p><h1>✍️ Writing</h1><p>Viết tiếng Anh và nhận sửa lỗi từ Gemini.</p></div>
+        <div class="panel">
+          <span class="tag">WRITING CHALLENGE</span><h2>Introduce yourself</h2><p class="muted">Hãy viết 3–5 câu giới thiệu bản thân bằng tiếng Anh. Bạn có thể viết tên, công việc, sở thích và nơi sống.</p>
+          <textarea id="writingInput" rows="7" placeholder="Hello! My name is... I live in..."></textarea>
+          <div class="row-between"><small id="wordCount">0 từ</small><button class="text-btn" id="writingExample">Xem gợi ý</button></div>
+          <button class="primary-btn full" id="checkWriting">✨ Sửa bài bằng Gemini</button><div class="ai-output" id="writingOutput" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-dictionary">
+        <div class="page-heading"><p class="eyebrow">AI DICTIONARY</p><h1>📕 Từ điển</h1><p>Tra từ, cụm từ và cách dùng trong tiếng Anh Mỹ.</p></div>
+        <div class="panel">
+          <form id="dictionaryForm" class="search-form"><input id="dictionaryInput" type="search" placeholder="Nhập từ tiếng Anh, ví dụ: comfortable" required><button class="primary-btn" type="submit">Tra từ</button></form>
+          <div id="dictionaryOutput" class="ai-output"><p class="muted">Nhập một từ hoặc cụm từ để xem nghĩa, IPA, ví dụ và cách sử dụng.</p></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-chat">
+        <div class="page-heading"><p class="eyebrow">AI CONVERSATION</p><h1>💬 Hội thoại AI</h1><p>Luyện giao tiếp tình huống với trợ lý tiếng Anh.</p></div>
+        <div class="chat-panel">
+          <div class="chat-topic"><span>☕</span><div><b>At a coffee shop</b><small>Beginner · American English</small></div><button id="resetChat" class="text-btn">Làm mới</button></div>
+          <div id="chatMessages" class="chat-messages"><div class="message ai"><small>AI TUTOR</small><p>Hi there! Welcome to our coffee shop. What would you like to drink today?</p><button class="audio-mini" data-say="Hi there! Welcome to our coffee shop. What would you like to drink today?">🔊</button></div></div>
+          <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Type your answer in English..." autocomplete="off" required><button class="primary-btn" aria-label="Gửi">➤</button></form>
+        </div>
+        <p class="tiny-note">AI sẽ đóng vai người đối thoại, dùng câu ngắn phù hợp trình độ cơ bản và giải thích lỗi bằng tiếng Việt.</p>
+      </section>
+
+      <section class="view" id="view-vocabulary">
+        <div class="page-heading"><p class="eyebrow">MY VOCABULARY</p><h1>🗂️ Sổ từ vựng</h1><p>Các từ bạn đã lưu để ôn tập.</p></div>
+        <div class="panel"><div class="panel-title"><h3>Từ đã lưu</h3><button class="text-btn" id="clearWords">Xóa tất cả</button></div><div id="vocabularyList" class="vocab-list"><p class="muted">Chưa có từ nào. Hãy lưu từ trong từ điển hoặc từ của ngày.</p></div></div>
+      </section>
+
+      <section class="view" id="view-progress">
+        <div class="page-heading"><p class="eyebrow">YOUR JOURNEY</p><h1>📈 Tiến độ</h1><p>Theo dõi hành trình học tiếng Anh của bạn.</p></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">📚</span><strong id="progressWords">0</strong><small>Từ đã lưu</small></article>
+          <article class="stat-card"><span class="stat-icon green">🎯</span><strong id="progressSessions">0</strong><small>Lượt luyện tập</small></article>
+          <article class="stat-card"><span class="stat-icon orange">⭐</span><strong id="progressPoints">0</strong><small>Điểm tích lũy</small></article>
+        </div>
+        <div class="panel"><h3>Lịch sử hoạt động</h3><div id="activityList" class="activity-list"><p class="muted">Hoàn thành bài tập đầu tiên để xem lịch sử.</p></div></div>
+        <div class="panel"><h3>Dữ liệu học tập</h3><p class="muted">Dữ liệu được lưu trên trình duyệt hiện tại. Hãy xuất bản sao lưu để chuyển sang thiết bị khác.</p><div class="button-row"><button class="secondary-btn" id="exportData">Xuất dữ liệu</button><label class="secondary-btn file-label">Nhập dữ liệu<input id="importData" type="file" accept="application/json"></label></div></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-heading"><p class="eyebrow">SETTINGS</p><h1>⚙️ Cài đặt</h1><p>Tùy chỉnh trải nghiệm học tập.</p></div>
+        <div class="panel">
+          <label class="setting-row"><span><b>Giọng đọc</b><small>Ưu tiên giọng tiếng Anh Mỹ</small></span><select id="voiceSelect"><option value="en-US">English (United States)</option></select></label>
+          <label class="setting-row"><span><b>Tốc độ đọc</b><small>Điều chỉnh tốc độ phát âm</small></span><select id="rateSelect"><option value="0.8">Chậm (0.8×)</option><option value="0.9" selected>Bình thường (0.9×)</option><option value="1">Tự nhiên (1×)</option><option value="1.1">Nhanh (1.1×)</option></select></label>
+          <label class="setting-row"><span><b>Gemini API</b><small>Kiểm tra kết nối máy chủ</small></span><button class="secondary-btn" id="testApi">Kiểm tra</button></label>
+          <div id="apiStatus" class="feedback"></div>
+        </div>
+        <div class="panel"><h3>Thông tin ứng dụng</h3><p class="muted">English Up · Phiên bản 1.0.0<br>Ứng dụng học tiếng Anh Mỹ trình độ cơ bản.</p></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+      <button class="nav-item active" data-nav="home"><span>⌂</span><small>Trang chủ</small></button>
+      <button class="nav-item" data-nav="lesson"><span>▤</span><small>Bài học</small></button>
+      <button class="nav-item" data-nav="dictionary"><span>⌕</span><small>Từ điển</small></button>
+      <button class="nav-item" data-nav="chat"><span>☏</span><small>Hội thoại</small></button>
+      <button class="nav-item" data-nav="progress"><span>◷</span><small>Tiến độ</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

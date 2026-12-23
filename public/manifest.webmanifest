@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "English Up - American English",
+  "short_name": "English Up",
+  "description": "Học tiếng Anh Mỹ: nghe, nói, đọc, viết.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f8fc",
+  "theme_color": "#172d49",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

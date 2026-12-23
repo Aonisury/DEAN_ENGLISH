@@ -1,0 +1,16 @@
+{
+  "name": "english-learning-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "vercel dev"
+  },
+  "dependencies": {
+    "@google/genai": "^2.32.0"
+  },
+  "devDependencies": {
+    "vercel": "^50.0.0"
+  }
+}
